@@ -27,3 +27,6 @@ hu1 → develop → qa → release → main
 - Backend: Spring Boot (próximamente)
 - Base de Datos: PostgreSQL
 - Diagramas: PlantUML
+
+
+

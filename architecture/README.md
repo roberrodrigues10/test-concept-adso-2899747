@@ -39,3 +39,6 @@ Esta carpeta contiene toda la documentación arquitectónica del sistema de stre
 - ✅ Diagrama de Secuencia para flujo principal
 - ✅ Diagrama de Casos de Uso con actores
 - ✅ Diagrama de Despliegue con arquitectura AWS
+
+
+
