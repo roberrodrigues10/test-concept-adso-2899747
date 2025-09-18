@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streaming System – Proyecto</title>
+  <link rel="stylesheet" href="asset/css/estilos.css">
+  <script>
+    function openTab(evt, tabName, skipHash) {
+      var i, sections, buttons;
+      sections = document.querySelectorAll('section');
+      for (i = 0; i < sections.length; i++) {
+        sections[i].classList.remove('active');
+      }
+      buttons = document.querySelectorAll('nav[role="tablist"] button');
+      for (i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+        buttons[i].setAttribute('aria-selected', 'false');
+      }
+      var targetSection = document.getElementById(tabName);
+      if (targetSection) targetSection.classList.add('active');
+      if (evt && evt.currentTarget) {
+        evt.currentTarget.classList.add('active');
+        evt.currentTarget.setAttribute('aria-selected', 'true');
+      }
+      if (!skipHash) {
+        try { location.hash = tabName; } catch (e) {}
+      }
+    }
+    function openSubTab(elmnt, contentId) {
+      var i, contents, buttons;
+      contents = document.getElementsByClassName('subcontent');
+      for (i = 0; i < contents.length; i++) {
+        contents[i].classList.remove('active');
+      }
+      buttons = elmnt.parentElement.querySelectorAll('button');
+      for (i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+      }
+      document.getElementById(contentId).classList.add('active');
+      elmnt.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize tabs from hash
+      var initial = (location.hash || '').replace('#','') || 'presentation';
+      var initialBtn = document.querySelector("nav button[data-tab='"+initial+"']") || document.querySelector('nav button');
+      if (initialBtn) {
+        openTab({currentTarget: initialBtn}, initialBtn.getAttribute('data-tab') || 'presentation', true);
+      }
+
+      // Filter modules by search
+      var search = document.getElementById('moduleSearch');
+      if (search) {
+        var items = Array.prototype.slice.call(document.querySelectorAll('.modules-grid a.card'));
+        search.addEventListener('input', function(){
+          var q = (search.value || '').toLowerCase().trim();
+          items.forEach(function(el){
+            var text = el.textContent.toLowerCase();
+            el.style.display = text.indexOf(q) > -1 ? '' : 'none';
+          });
+        });
+      }
+    });
+  </script>
+</head>
+<body>
+<header>
+  <h1>Streaming System</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="presentation" aria-selected="true" class="active" data-tab="presentation" onclick="openTab(event, 'presentation')">Inicio</button>
+  <button role="tab" aria-controls="diagrams" aria-selected="false" data-tab="diagrams" onclick="openTab(event, 'diagrams')">Diagramas</button>
+  <button role="tab" aria-controls="hu" aria-selected="false" data-tab="hu" onclick="openTab(event, 'hu')">Tablero HU</button>
+  <button role="tab" aria-controls="moscow" aria-selected="false" data-tab="moscow" onclick="openTab(event, 'moscow')">MoSCoW</button>
+  <button role="tab" aria-controls="phases" aria-selected="false" data-tab="phases" onclick="openTab(event, 'phases')">Fases & Estimación</button>
+</nav>
+<div class="module-nav" aria-label="Módulos del sistema">
+  <a href="module-detail.html?module=content_management" class="nav-link">Content Management</a>
+  <a href="module-detail.html?module=user_management" class="nav-link">User Management</a>
+  <a href="module-detail.html?module=subscription_plans" class="nav-link">Subscription Plans</a>
+  <a href="module-detail.html?module=content_categories" class="nav-link">Content Categories</a>
+  <a href="module-detail.html?module=playback_management" class="nav-link">Playback Management</a>
+  <a href="module-detail.html?module=user_profiles" class="nav-link">User Profiles</a>
+  <a href="module-detail.html?module=content_library" class="nav-link">Content Library</a>
+  <a href="module-detail.html?module=device_management" class="nav-link">Device Management</a>
+  <a href="module-detail.html?module=notifications" class="nav-link">Notifications</a>
+</div>
+<section id="presentation" class="active">
+  <div class="card" style="margin-top: 8px;">
+    <h2 style="margin-top:0">Presentación del Proyecto</h2>
+    <p>Este sistema de streaming gestiona todas las operaciones relacionadas con contenido multimedia: desde la gestión de usuarios y suscripciones hasta la reproducción de películas y series. Incluye módulos para gestión de contenido, usuarios, planes de suscripción, categorías, reproducción, perfiles, biblioteca, dispositivos y notificaciones.</p>
+    <div class="searchbar">
+      <input id="moduleSearch" type="search" placeholder="Buscar módulo por nombre..." aria-label="Buscar módulo">
+    </div>
+    <div class="modules-grid">
+      <a href='module-detail.html?module=content_management' class="card">Content Management</a>
+      <a href='module-detail.html?module=user_management' class="card">User Management</a>
+      <a href='module-detail.html?module=subscription_plans' class="card">Subscription Plans</a>
+      <a href='module-detail.html?module=content_categories' class="card">Content Categories</a>
+      <a href='module-detail.html?module=playback_management' class="card">Playback Management</a>
+      <a href='module-detail.html?module=user_profiles' class="card">User Profiles</a>
+      <a href='module-detail.html?module=content_library' class="card">Content Library</a>
+      <a href='module-detail.html?module=device_management' class="card">Device Management</a>
+      <a href='module-detail.html?module=notifications' class="card">Notifications</a>
+    </div>
+  </div>
+</section>
+<section id="diagrams">
+  <h2>Diagramas</h2>
+  <div class="subtabs">
+    <button class='active' onclick="openSubTab(this,'diagram-content-0')">Package Diagram</button><button class='' onclick="openSubTab(this,'diagram-content-1')">Class Diagram</button><button class='' onclick="openSubTab(this,'diagram-content-2')">Sequence Diagram</button><button class='' onclick="openSubTab(this,'diagram-content-3')">Deployment Diagram</button><button class='' onclick="openSubTab(this,'diagram-content-4')">Use Case Diagram</button>
+  </div>
+  
+    <div id="diagram-content-0" class="subcontent active">
+      <h3>Package Diagram</h3>
+      <img src="asset/doc/proyecto/packeage/Packeage.png" alt="Package Diagram" style="max-width:100%;height:auto; border:1px solid #e5e7eb;">
+      <h4>PlantUML Source</h4>
+      <pre><code>@startuml
+title Streaming System – Package Diagram
+
+package "Content Management" {
+  class content
+  class episode
+  class season
+  class serie
+}
+
+package "User Management" {
+  class user
+  class subscription
+  class user_subscription
+}
+
+package "Content Categories" {
+  class category
+  class genre
+  class content_category
+}
+
+package "Playback Management" {
+  class playback
+  class watchlist
+  class rating
+}
+
+package "User Profiles" {
+  class profile
+  class preference
+  class user_preference
+}
+
+package "Content Library" {
+  class library
+  class content_library
+}
+
+package "Device Management" {
+  class device
+  class user_device
+}
+
+package "Notifications" {
+  class notification
+  class message_template
+}
+
+@enduml
+</code></pre>
+    </div>
+    
+    <div id="diagram-content-1" class="subcontent ">
+      <h3>Class Diagram</h3>
+      <img src="asset/doc/proyecto/class/class.png" alt="Class Diagram" style="max-width:100%;height:auto; border:1px solid #e5e7eb;">
+      <h4>PlantUML Source</h4>
+      <pre><code>@startuml
+title Streaming System – Class Diagram (IDs only)
+
+class user {
+  + id
+  + username
+  + email
+  + password_hash
+  + subscription_plan_id
+}
+
+class subscription {
+  + id
+  + name
+  + price
+  + features
+}
+
+class content {
+  + id
+  + title
+  + description
+  + duration
+  + release_date
+  + content_type_id
+}
+
+class category {
+  + id
+  + name
+  + description
+}
+
+class episode {
+  + id
+  + title
+  + season_id
+  + episode_number
+  + duration
+}
+
+class season {
+  + id
+  + season_number
+  + serie_id
+}
+
+class serie {
+  + id
+  + title
+  + description
+  + total_seasons
+}
+
+class playback {
+  + id
+  + user_id
+  + content_id
+  + progress
+  + last_watched
+}
+
+class watchlist {
+  + id
+  + user_id
+  + content_id
+  + list_type
+}
+
+class rating {
+  + id
+  + user_id
+  + content_id
+  + rating_value
+  + comment
+}
+
+class device {
+  + id
+  + user_id
+  + device_name
+  + device_type
+  + last_used
+}
+
+class notification {
+  + id
+  + user_id
+  + message
+  + sent_at
+  + status
+}
+
+' --- RELATIONSHIPS ---
+
+user "1" *-- "many" playback
+content "1" *-- "many" playback
+user "1" *-- "many" watchlist
+content "1" *-- "many" watchlist
+user "1" *-- "many" rating
+content "1" *-- "many" rating
+user "1" *-- "many" device
+user "1" *-- "many" notification
+
+serie "1" *-- "many" season
+season "1" *-- "many" episode
+
+subscription "1" *-- "many" user
+
+@enduml
+</code></pre>
+    </div>
+    
+    <div id="diagram-content-2" class="subcontent ">
+      <h3>Sequence Diagram</h3>
+      <img src="asset/doc/proyecto/secuence/Secuence.png" alt="Sequence Diagram" style="max-width:100%;height:auto; border:1px solid #e5e7eb;">
+      <h4>PlantUML Source</h4>
+      <pre><code>@startuml
+title Content Streaming – Sequence Diagram
+
+actor User
+participant "User Management\n(User)" as UserMgmt
+participant "Content Management\n(Content)" as Content
+participant "Playback Management\n(Playback)" as Playback
+participant "Notifications\n(Notification)" as Notification
+
+User -> UserMgmt : Login with credentials
+UserMgmt --> User : Authentication successful
+
+User -> Content : Search for content
+Content --> User : Return content list
+
+User -> Playback : Start streaming content
+Playback -> Content : Verify content availability
+Content --> Playback : Content available
+Playback --> User : Start streaming
+
+User -> Playback : Pause/Resume/Stop
+Playback --> User : Update playback status
+
+Playback -> Notification : Send viewing progress
+Notification --> User : Progress notification (optional)
+
+@enduml
+</code></pre>
+    </div>
+    
+    <div id="diagram-content-3" class="subcontent ">
+      <h3>Deployment Diagram</h3>
+      <img src="asset/doc/proyecto/deploy/deploy.png" alt="Deployment Diagram" style="max-width:100%;height:auto; border:1px solid #e5e7eb;">
+      <h4>PlantUML Source</h4>
+      <pre><code>@startuml
+title Streaming System – Deployment Diagram
+
+node "AWS Cloud" {
+  
+  node "Container Cluster" {
+    
+    node "Frontend Container" {
+      component "Web App\nReact" as Web
+      component "Mobile App\nReact Native" as Mobile
+    }
+    
+    node "Backend Container" {
+      component "Spring Boot\nAPI" as API
+    }
+    
+    node "Database Container" {
+      database "PostgreSQL" as DB
+    }
+    
+    node "Media Storage" {
+      component "AWS S3\nVideo Files" as S3
+    }
+    
+    API --> DB : JDBC
+    API --> S3 : REST/HTTPS
+    Web --> API : REST/HTTPS
+    Mobile --> API : REST/HTTPS
+  }
+  
+  node "CI/CD Pipeline" {
+    component "Jenkins" as Jenkins
+    component "GitHub Repo\nBranches: develop, qa, main" as GitHub
+    GitHub --> Jenkins : Webhook/Clone
+    Jenkins --> "Container Cluster" : Build & Deploy
+  }
+}
+
+@enduml
+</code></pre>
+    </div>
+    
+    <div id="diagram-content-4" class="subcontent ">
+      <h3>Use Case Diagram</h3>
+      <img src="asset/doc/proyecto/use_case/use_case.png" alt="Use Case Diagram" style="max-width:100%;height:auto; border:1px solid #e5e7eb;">
+      <h4>PlantUML Source</h4>
+      <pre><code>
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor White
+  BorderColor #1f2937
+  ArrowColor #4b5563
+}
+skinparam ActorStyle awesome
+
+title Streaming System – Use Case Diagram
+
+actor "Subscriber" as Subscriber
+actor "Admin" as Admin
+actor "Content Manager" as ContentManager
+actor "Notification Service" as Notifier
+
+package "User Management" {
+  (Register Account) as UC_Register
+  (Login) as UC_Login
+  (Manage Profile) as UC_Profile
+  (Subscribe Plan) as UC_Subscribe
+}
+
+package "Content Management" {
+  (Browse Content) as UC_Browse
+  (Search Content) as UC_Search
+  (View Content Details) as UC_Details
+  (Stream Content) as UC_Stream
+  (Rate Content) as UC_Rate
+  (Add to Watchlist) as UC_Watchlist
+}
+
+package "Content Administration" {
+  (Upload Content) as UC_Upload
+  (Manage Categories) as UC_Categories
+  (Moderate Content) as UC_Moderate
+}
+
+package "Notifications" {
+  (Send Notification) as UC_Notify
+  (New Content Alert) as UC_Alert
+}
+
+' Relaciones de actores
+Subscriber --> UC_Register
+Subscriber --> UC_Login
+Subscriber --> UC_Profile
+Subscriber --> UC_Subscribe
+Subscriber --> UC_Browse
+Subscriber --> UC_Search
+Subscriber --> UC_Details
+Subscriber --> UC_Stream
+Subscriber --> UC_Rate
+Subscriber --> UC_Watchlist
+
+ContentManager --> UC_Upload
+ContentManager --> UC_Categories
+ContentManager --> UC_Moderate
+
+Admin --> UC_Login
+Admin --> UC_Profile
+Admin --> UC_Upload
+Admin --> UC_Categories
+Admin --> UC_Moderate
+
+Notifier --> UC_Notify
+
+' Includes (reutilización)
+UC_Stream ..> UC_Details : <<include>>
+UC_Subscribe ..> UC_Profile : <<include>>
+
+' Extends (comportamiento opcional/condicional)
+UC_Stream ..> UC_Rate : <<extend>>
+UC_Notify ..> UC_Alert : <<extend>>
+
+legend right
+  == Leyenda ==
+  <<include>>: Reutiliza funcionalidad común
+  <<extend>>: Flujo opcional/condicional
+endlegend
+@enduml
+</code></pre>
+    </div>
+    
+</section>
+<section id="hu">
+  <h2>Tablero de Historias de Usuario (HU)</h2>
+  
+    <details>
+      <summary>Content Management</summary>
+      <div>
+        <ul>
+          <li>Como Administrador quiero gestionar contenido multimedia para ofrecer películas y series a los usuarios.</li><li>Como Administrador quiero crear temporadas y episodios para organizar series de manera estructurada.</li><li>Como Administrador quiero categorizar contenido por géneros para facilitar la búsqueda de los usuarios.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>User Management</summary>
+      <div>
+        <ul>
+          <li>Como Usuario quiero registrarme en el sistema para acceder al contenido de streaming.</li><li>Como Usuario quiero iniciar sesión para acceder a mi cuenta y contenido personalizado.</li><li>Como Administrador quiero gestionar usuarios y sus suscripciones para controlar el acceso al sistema.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Subscription Plans</summary>
+      <div>
+        <ul>
+          <li>Como Administrador quiero crear planes de suscripción con diferentes características para ofrecer opciones a los usuarios.</li><li>Como Usuario quiero suscribirme a un plan para acceder al contenido premium.</li><li>Como Usuario quiero cambiar mi plan de suscripción según mis necesidades.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Content Categories</summary>
+      <div>
+        <ul>
+          <li>Como Administrador quiero crear categorías de contenido para organizar el catálogo.</li><li>Como Administrador quiero asignar géneros a contenido para mejorar la clasificación.</li><li>Como Usuario quiero filtrar contenido por categoría para encontrar lo que me interesa.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Playback Management</summary>
+      <div>
+        <ul>
+          <li>Como Usuario quiero reproducir contenido en streaming para ver películas y series.</li><li>Como Usuario quiero pausar y reanudar la reproducción para controlar mi experiencia de visualización.</li><li>Como Usuario quiero ver mi historial de reproducción para continuar donde lo dejé.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>User Profiles</summary>
+      <div>
+        <ul>
+          <li>Como Usuario quiero crear múltiples perfiles en mi cuenta para personalizar la experiencia de cada miembro de la familia.</li><li>Como Usuario quiero configurar preferencias de contenido para recibir recomendaciones personalizadas.</li><li>Como Usuario quiero gestionar la configuración de mi perfil para mantener mi información actualizada.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Content Library</summary>
+      <div>
+        <ul>
+          <li>Como Usuario quiero crear listas de reproducción personalizadas para organizar mi contenido favorito.</li><li>Como Usuario quiero marcar contenido como favorito para acceso rápido.</li><li>Como Usuario quiero ver mi biblioteca personal para gestionar mi contenido guardado.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Device Management</summary>
+      <div>
+        <ul>
+          <li>Como Usuario quiero registrar mis dispositivos para acceder al contenido desde múltiples plataformas.</li><li>Como Usuario quiero gestionar las sesiones activas para controlar el acceso a mi cuenta.</li><li>Como Sistema quiero limitar el número de dispositivos simultáneos según el plan de suscripción.</li>
+        </ul>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Notifications</summary>
+      <div>
+        <ul>
+          <li>Como Usuario quiero recibir notificaciones de nuevo contenido para estar al día con las novedades.</li><li>Como Usuario quiero configurar mis preferencias de notificación para controlar qué tipo de alertas recibo.</li><li>Como Administrador quiero enviar notificaciones masivas para comunicar información importante a los usuarios.</li>
+        </ul>
+      </div>
+    </details>
+    
+</section>
+<section id="moscow">
+  <h2>Priorización MoSCoW</h2>
+  <h3>Must</h3><ul><li>Como Usuario quiero registrarme en el sistema para acceder al contenido de streaming.</li><li>Como Usuario quiero iniciar sesión para acceder a mi cuenta y contenido personalizado.</li><li>Como Usuario quiero reproducir contenido en streaming para ver películas y series.</li><li>Como Usuario quiero buscar contenido para encontrar películas y series específicas.</li><li>Como Usuario quiero suscribirme a un plan para acceder al contenido premium.</li><li>Como Administrador quiero gestionar contenido multimedia para ofrecer películas y series a los usuarios.</li><li>Como Administrador quiero crear planes de suscripción con diferentes características para ofrecer opciones a los usuarios.</li><li>Como Administrador quiero gestionar usuarios y sus suscripciones para controlar el acceso al sistema.</li></ul><h3>Should</h3><ul><li>Como Usuario quiero crear múltiples perfiles en mi cuenta para personalizar la experiencia de cada miembro de la familia.</li><li>Como Usuario quiero pausar y reanudar la reproducción para controlar mi experiencia de visualización.</li><li>Como Usuario quiero ver mi historial de reproducción para continuar donde lo dejé.</li><li>Como Usuario quiero marcar contenido como favorito para acceso rápido.</li><li>Como Usuario quiero registrar mis dispositivos para acceder al contenido desde múltiples plataformas.</li><li>Como Administrador quiero crear categorías de contenido para organizar el catálogo.</li><li>Como Administrador quiero crear temporadas y episodios para organizar series de manera estructurada.</li><li>Como Administrador quiero asignar géneros a contenido para mejorar la clasificación.</li></ul><h3>Could</h3><ul><li>Como Usuario quiero recibir notificaciones de nuevo contenido para estar al día con las novedades.</li><li>Como Usuario quiero configurar mis preferencias de notificación para controlar qué tipo de alertas recibo.</li><li>Como Usuario quiero crear listas de reproducción personalizadas para organizar mi contenido favorito.</li><li>Como Usuario quiero calificar y comentar contenido para compartir mi opinión.</li><li>Como Administrador quiero enviar notificaciones masivas para comunicar información importante a los usuarios.</li></ul><h3>Wont</h3><ul></ul>
+</section>
+<section id="phases">
+  <h2>Fases y Estimación</h2>
+  <table class="phase-table">
+    <thead><tr><th>Fase</th><th>Historias de Usuario</th><th>Estimación (hrs)</th><th>Avance (%)</th></tr></thead>
+    <tbody>
+    <tr><td>Phase 1</td><td><ul><li>Como Usuario quiero registrarme en el sistema para acceder al contenido de streaming.</li><li>Como Usuario quiero iniciar sesión para acceder a mi cuenta y contenido personalizado.</li><li>Como Usuario quiero reproducir contenido en streaming para ver películas y series.</li><li>Como Usuario quiero buscar contenido para encontrar películas y series específicas.</li><li>Como Usuario quiero suscribirme a un plan para acceder al contenido premium.</li><li>Como Administrador quiero gestionar contenido multimedia para ofrecer películas y series a los usuarios.</li><li>Como Administrador quiero crear planes de suscripción con diferentes características para ofrecer opciones a los usuarios.</li><li>Como Administrador quiero gestionar usuarios y sus suscripciones para controlar el acceso al sistema.</li></ul></td><td>40</td><td>0</td></tr><tr><td>Phase 2</td><td><ul><li>Como Usuario quiero crear múltiples perfiles en mi cuenta para personalizar la experiencia de cada miembro de la familia.</li><li>Como Usuario quiero pausar y reanudar la reproducción para controlar mi experiencia de visualización.</li><li>Como Usuario quiero ver mi historial de reproducción para continuar donde lo dejé.</li><li>Como Usuario quiero marcar contenido como favorito para acceso rápido.</li><li>Como Usuario quiero registrar mis dispositivos para acceder al contenido desde múltiples plataformas.</li><li>Como Administrador quiero crear categorías de contenido para organizar el catálogo.</li><li>Como Administrador quiero crear temporadas y episodios para organizar series de manera estructurada.</li><li>Como Administrador quiero asignar géneros a contenido para mejorar la clasificación.</li></ul></td><td>32</td><td>0</td></tr><tr><td>Phase 3</td><td><ul><li>Como Usuario quiero recibir notificaciones de nuevo contenido para estar al día con las novedades.</li><li>Como Usuario quiero configurar mis preferencias de notificación para controlar qué tipo de alertas recibo.</li><li>Como Usuario quiero crear listas de reproducción personalizadas para organizar mi contenido favorito.</li><li>Como Usuario quiero calificar y comentar contenido para compartir mi opinión.</li><li>Como Administrador quiero enviar notificaciones masivas para comunicar información importante a los usuarios.</li></ul></td><td>24</td><td>0</td></tr>
+    </tbody>
+  </table>
+</section>
+</body>
+</html>

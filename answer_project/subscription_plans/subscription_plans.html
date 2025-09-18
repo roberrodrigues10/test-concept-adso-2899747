@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Plans - Streaming System</title>
+  <link rel="stylesheet" href="../asset/css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Subscription Plans</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="overview" aria-selected="true" class="active" onclick="openTab(event, 'overview')">Resumen</button>
+  <button role="tab" aria-controls="entities" aria-selected="false" onclick="openTab(event, 'entities')">Entidades</button>
+  <button role="tab" aria-controls="features" aria-selected="false" onclick="openTab(event, 'features')">Funcionalidades</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="card">
+    <h2>Resumen del Módulo</h2>
+    <p>El módulo de Subscription Plans gestiona los diferentes planes de suscripción disponibles en el sistema de streaming, incluyendo características, precios y limitaciones de cada plan.</p>
+    
+    <h3>Responsabilidades Principales:</h3>
+    <ul>
+      <li>Gestión de planes de suscripción</li>
+      <li>Control de características por plan</li>
+      <li>Gestión de precios y promociones</li>
+      <li>Control de límites y restricciones</li>
+      <li>Gestión de upgrades y downgrades</li>
+    </ul>
+  </div>
+</section>
+
+<section id="entities">
+  <div class="card">
+    <h2>Entidades del Módulo</h2>
+    
+    <h3>Subscription Plan (Plan de Suscripción)</h3>
+    <p>Representa un plan de suscripción disponible.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>name:</strong> Nombre del plan</li>
+      <li><strong>description:</strong> Descripción del plan</li>
+      <li><strong>price:</strong> Precio mensual</li>
+      <li><strong>currency:</strong> Moneda</li>
+      <li><strong>billing_cycle:</strong> Ciclo de facturación</li>
+      <li><strong>max_devices:</strong> Máximo de dispositivos</li>
+      <li><strong>max_profiles:</strong> Máximo de perfiles</li>
+      <li><strong>video_quality:</strong> Calidad de video</li>
+      <li><strong>is_active:</strong> Si está activo</li>
+      <li><strong>created_at:</strong> Fecha de creación</li>
+    </ul>
+
+    <h3>Plan Feature (Característica del Plan)</h3>
+    <p>Características específicas de cada plan.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>plan_id:</strong> Referencia al plan</li>
+      <li><strong>feature_name:</strong> Nombre de la característica</li>
+      <li><strong>feature_value:</strong> Valor de la característica</li>
+      <li><strong>is_unlimited:</strong> Si es ilimitado</li>
+    </ul>
+
+    <h3>User Subscription (Suscripción del Usuario)</h3>
+    <p>Relación entre usuario y plan de suscripción.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>plan_id:</strong> Referencia al plan</li>
+      <li><strong>start_date:</strong> Fecha de inicio</li>
+      <li><strong>end_date:</strong> Fecha de finalización</li>
+      <li><strong>status:</strong> Estado (activa, suspendida, cancelada)</li>
+      <li><strong>auto_renew:</strong> Si se renueva automáticamente</li>
+      <li><strong>payment_method:</strong> Método de pago</li>
+    </ul>
+
+    <h3>Promotion (Promoción)</h3>
+    <p>Promociones y descuentos disponibles.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>name:</strong> Nombre de la promoción</li>
+      <li><strong>description:</strong> Descripción</li>
+      <li><strong>discount_type:</strong> Tipo de descuento</li>
+      <li><strong>discount_value:</strong> Valor del descuento</li>
+      <li><strong>start_date:</strong> Fecha de inicio</li>
+      <li><strong>end_date:</strong> Fecha de finalización</li>
+      <li><strong>is_active:</strong> Si está activa</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="card">
+    <h2>Funcionalidades del Módulo</h2>
+    
+    <h3>Gestión de Planes</h3>
+    <ul>
+      <li>Crear y modificar planes de suscripción</li>
+      <li>Configurar características por plan</li>
+      <li>Establecer precios y monedas</li>
+      <li>Gestionar disponibilidad de planes</li>
+    </ul>
+
+    <h3>Gestión de Suscripciones</h3>
+    <ul>
+      <li>Asignar planes a usuarios</li>
+      <li>Gestionar cambios de plan</li>
+      <li>Controlar renovaciones automáticas</li>
+      <li>Gestionar suspensiones y cancelaciones</li>
+    </ul>
+
+    <h3>Promociones y Descuentos</h3>
+    <ul>
+      <li>Crear promociones temporales</li>
+      <li>Aplicar descuentos por tiempo limitado</li>
+      <li>Gestionar códigos promocionales</li>
+      <li>Controlar límites de uso</li>
+    </ul>
+
+    <h3>Control de Límites</h3>
+    <ul>
+      <li>Verificar límites de dispositivos</li>
+      <li>Controlar calidad de video</li>
+      <li>Gestionar límites de perfiles</li>
+      <li>Monitorear uso por plan</li>
+    </ul>
+
+    <h3>Tipos de Planes</h3>
+    <ul>
+      <li><strong>Básico:</strong> 1 dispositivo, SD, 1 perfil</li>
+      <li><strong>Estándar:</strong> 2 dispositivos, HD, 2 perfiles</li>
+      <li><strong>Premium:</strong> 4 dispositivos, 4K, 4 perfiles</li>
+      <li><strong>Familiar:</strong> 6 dispositivos, 4K, 6 perfiles</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+function openTab(evt, tabName) {
+  var i, sections, buttons;
+  sections = document.querySelectorAll('section');
+  for (i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  buttons = document.querySelectorAll('nav[role="tablist"] button');
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('active');
+    buttons[i].setAttribute('aria-selected', 'false');
+  }
+  var targetSection = document.getElementById(tabName);
+  if (targetSection) targetSection.classList.add('active');
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add('active');
+    evt.currentTarget.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>

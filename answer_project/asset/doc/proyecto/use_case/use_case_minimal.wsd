@@ -1,0 +1,35 @@
+@startuml
+title Streaming System - Use Case
+
+actor User
+actor Admin
+
+rectangle "User Management" {
+  (Register) as UC1
+  (Login) as UC2
+  (Profile) as UC3
+}
+
+rectangle "Content" {
+  (Browse) as UC4
+  (Search) as UC5
+  (Stream) as UC6
+}
+
+rectangle "Admin" {
+  (Upload) as UC7
+  (Manage) as UC8
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+
+Admin --> UC2
+Admin --> UC7
+Admin --> UC8
+
+@enduml

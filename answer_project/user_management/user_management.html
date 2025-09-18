@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management - Streaming System</title>
+  <link rel="stylesheet" href="../asset/css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>User Management</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="overview" aria-selected="true" class="active" onclick="openTab(event, 'overview')">Resumen</button>
+  <button role="tab" aria-controls="entities" aria-selected="false" onclick="openTab(event, 'entities')">Entidades</button>
+  <button role="tab" aria-controls="features" aria-selected="false" onclick="openTab(event, 'features')">Funcionalidades</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="card">
+    <h2>Resumen del Módulo</h2>
+    <p>El módulo de User Management es responsable de la gestión completa de usuarios del sistema de streaming, incluyendo registro, autenticación, autorización y gestión de cuentas.</p>
+    
+    <h3>Responsabilidades Principales:</h3>
+    <ul>
+      <li>Registro y autenticación de usuarios</li>
+      <li>Gestión de perfiles y datos personales</li>
+      <li>Control de acceso y permisos</li>
+      <li>Recuperación de contraseñas</li>
+      <li>Verificación de cuentas</li>
+    </ul>
+  </div>
+</section>
+
+<section id="entities">
+  <div class="card">
+    <h2>Entidades del Módulo</h2>
+    
+    <h3>User (Usuario)</h3>
+    <p>Entidad principal que representa un usuario del sistema.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>username:</strong> Nombre de usuario</li>
+      <li><strong>email:</strong> Correo electrónico</li>
+      <li><strong>password_hash:</strong> Hash de la contraseña</li>
+      <li><strong>first_name:</strong> Nombre</li>
+      <li><strong>last_name:</strong> Apellido</li>
+      <li><strong>phone:</strong> Teléfono</li>
+      <li><strong>birth_date:</strong> Fecha de nacimiento</li>
+      <li><strong>subscription_plan_id:</strong> Plan de suscripción</li>
+      <li><strong>is_active:</strong> Si la cuenta está activa</li>
+      <li><strong>email_verified:</strong> Si el email está verificado</li>
+      <li><strong>created_at:</strong> Fecha de creación</li>
+      <li><strong>updated_at:</strong> Fecha de actualización</li>
+    </ul>
+
+    <h3>User Session (Sesión de Usuario)</h3>
+    <p>Controla las sesiones activas de los usuarios.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>session_token:</strong> Token de sesión</li>
+      <li><strong>device_info:</strong> Información del dispositivo</li>
+      <li><strong>ip_address:</strong> Dirección IP</li>
+      <li><strong>started_at:</strong> Inicio de sesión</li>
+      <li><strong>last_activity:</strong> Última actividad</li>
+      <li><strong>expires_at:</strong> Expiración de sesión</li>
+    </ul>
+
+    <h3>Password Reset (Recuperación de Contraseña)</h3>
+    <p>Gestiona la recuperación de contraseñas.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>token:</strong> Token de recuperación</li>
+      <li><strong>expires_at:</strong> Expiración del token</li>
+      <li><strong>used:</strong> Si ya fue usado</li>
+      <li><strong>created_at:</strong> Fecha de creación</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="card">
+    <h2>Funcionalidades del Módulo</h2>
+    
+    <h3>Registro y Autenticación</h3>
+    <ul>
+      <li>Registro de nuevos usuarios</li>
+      <li>Inicio de sesión seguro</li>
+      <li>Autenticación de dos factores (2FA)</li>
+      <li>Verificación de email</li>
+      <li>Login con redes sociales</li>
+    </ul>
+
+    <h3>Gestión de Perfiles</h3>
+    <ul>
+      <li>Actualización de datos personales</li>
+      <li>Cambio de contraseña</li>
+      <li>Configuración de preferencias</li>
+      <li>Gestión de avatares</li>
+      <li>Configuración de privacidad</li>
+    </ul>
+
+    <h3>Seguridad</h3>
+    <ul>
+      <li>Encriptación de contraseñas</li>
+      <li>Validación de entrada de datos</li>
+      <li>Protección contra ataques</li>
+      <li>Auditoría de accesos</li>
+      <li>Bloqueo de cuentas</li>
+    </ul>
+
+    <h3>Recuperación de Acceso</h3>
+    <ul>
+      <li>Recuperación por email</li>
+      <li>Recuperación por SMS</li>
+      <li>Preguntas de seguridad</li>
+      <li>Verificación de identidad</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+function openTab(evt, tabName) {
+  var i, sections, buttons;
+  sections = document.querySelectorAll('section');
+  for (i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  buttons = document.querySelectorAll('nav[role="tablist"] button');
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('active');
+    buttons[i].setAttribute('aria-selected', 'false');
+  }
+  var targetSection = document.getElementById(tabName);
+  if (targetSection) targetSection.classList.add('active');
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add('active');
+    evt.currentTarget.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profiles - Streaming System</title>
+  <link rel="stylesheet" href="../asset/css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>User Profiles</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="overview" aria-selected="true" class="active" onclick="openTab(event, 'overview')">Resumen</button>
+  <button role="tab" aria-controls="entities" aria-selected="false" onclick="openTab(event, 'entities')">Entidades</button>
+  <button role="tab" aria-controls="features" aria-selected="false" onclick="openTab(event, 'features')">Funcionalidades</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="card">
+    <h2>Resumen del Módulo</h2>
+    <p>El módulo de User Profiles permite a los usuarios crear múltiples perfiles personalizados dentro de una sola cuenta, cada uno con sus propias preferencias, historial y recomendaciones personalizadas.</p>
+    
+    <h3>Responsabilidades Principales:</h3>
+    <ul>
+      <li>Gestión de perfiles múltiples</li>
+      <li>Personalización de preferencias</li>
+      <li>Control parental</li>
+      <li>Recomendaciones personalizadas</li>
+      <li>Gestión de avatares y configuración</li>
+    </ul>
+  </div>
+</section>
+
+<section id="entities">
+  <div class="card">
+    <h2>Entidades del Módulo</h2>
+    
+    <h3>Profile (Perfil)</h3>
+    <p>Representa un perfil de usuario dentro de una cuenta.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario principal</li>
+      <li><strong>profile_name:</strong> Nombre del perfil</li>
+      <li><strong>avatar_url:</strong> URL del avatar</li>
+      <li><strong>is_kids_profile:</strong> Si es perfil infantil</li>
+      <li><strong>age_rating_limit:</strong> Límite de clasificación por edad</li>
+      <li><strong>language_preference:</strong> Idioma preferido</li>
+      <li><strong>is_active:</strong> Si está activo</li>
+      <li><strong>created_at:</strong> Fecha de creación</li>
+      <li><strong>updated_at:</strong> Fecha de actualización</li>
+    </ul>
+
+    <h3>Preference (Preferencia)</h3>
+    <p>Preferencias específicas de cada perfil.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>profile_id:</strong> Referencia al perfil</li>
+      <li><strong>preference_type:</strong> Tipo de preferencia</li>
+      <li><strong>preference_value:</strong> Valor de la preferencia</li>
+      <li><strong>is_enabled:</strong> Si está habilitada</li>
+      <li><strong>created_at:</strong> Fecha de creación</li>
+    </ul>
+
+    <h3>Profile Watchlist (Lista del Perfil)</h3>
+    <p>Listas de contenido específicas por perfil.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>profile_id:</strong> Referencia al perfil</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>list_type:</strong> Tipo de lista</li>
+      <li><strong>added_at:</strong> Fecha de adición</li>
+    </ul>
+
+    <h3>Profile Recommendation (Recomendación del Perfil)</h3>
+    <p>Recomendaciones personalizadas por perfil.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>profile_id:</strong> Referencia al perfil</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>recommendation_score:</strong> Puntuación de recomendación</li>
+      <li><strong>reason:</strong> Razón de la recomendación</li>
+      <li><strong>created_at:</strong> Fecha de recomendación</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="card">
+    <h2>Funcionalidades del Módulo</h2>
+    
+    <h3>Gestión de Perfiles</h3>
+    <ul>
+      <li>Crear múltiples perfiles por cuenta</li>
+      <li>Personalizar nombres y avatares</li>
+      <li>Configurar perfiles infantiles</li>
+      <li>Eliminar perfiles no deseados</li>
+      <li>Cambiar entre perfiles fácilmente</li>
+    </ul>
+
+    <h3>Control Parental</h3>
+    <ul>
+      <li>Configurar límites de edad por perfil</li>
+      <li>Bloquear contenido inapropiado</li>
+      <li>Controlar horarios de visualización</li>
+      <li>Monitorear actividad de perfiles infantiles</li>
+      <li>Configurar PIN de seguridad</li>
+    </ul>
+
+    <h3>Personalización</h3>
+    <ul>
+      <li>Configurar idioma preferido</li>
+      <li>Seleccionar géneros favoritos</li>
+      <li>Configurar calidad de video</li>
+      <li>Personalizar subtítulos</li>
+      <li>Configurar notificaciones</li>
+    </ul>
+
+    <h3>Recomendaciones Personalizadas</h3>
+    <ul>
+      <li>Algoritmo de recomendación por perfil</li>
+      <li>Basado en historial de visualización</li>
+      <li>Considera preferencias del perfil</li>
+      <li>Actualizaciones dinámicas</li>
+      <li>Filtros por edad y contenido</li>
+    </ul>
+
+    <h3>Tipos de Perfiles</h3>
+    <ul>
+      <li><strong>Adulto:</strong> Acceso completo al contenido</li>
+      <li><strong>Adolescente:</strong> Contenido hasta 16+ años</li>
+      <li><strong>Infantil:</strong> Solo contenido para niños</li>
+      <li><strong>Familiar:</strong> Contenido familiar apropiado</li>
+    </ul>
+
+    <h3>Configuración de Privacidad</h3>
+    <ul>
+      <li>Perfiles privados o públicos</li>
+      <li>Control de visibilidad de actividad</li>
+      <li>Configuración de datos compartidos</li>
+      <li>Control de recomendaciones sociales</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+function openTab(evt, tabName) {
+  var i, sections, buttons;
+  sections = document.querySelectorAll('section');
+  for (i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  buttons = document.querySelectorAll('nav[role="tablist"] button');
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('active');
+    buttons[i].setAttribute('aria-selected', 'false');
+  }
+  var targetSection = document.getElementById(tabName);
+  if (targetSection) targetSection.classList.add('active');
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add('active');
+    evt.currentTarget.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>

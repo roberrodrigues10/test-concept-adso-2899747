@@ -1,0 +1,45 @@
+@startuml
+title Streaming System – Deployment Diagram
+
+node "AWS Cloud" {
+  
+  node "Container Cluster" {
+    
+    node "Frontend Container" {
+      component "Web App\nReact" as Web
+      component "Mobile App\nReact Native" as Mobile
+    }
+    
+    node "Backend Container" {
+      component "Spring Boot\nAPI" as API
+    }
+    
+    node "Database Container" {
+      database "PostgreSQL" as DB
+    }
+    
+    node "Media Storage" {
+      component "AWS S3\nVideo Files" as S3
+    }
+    
+    node "CDN" {
+      component "CloudFront\nContent Delivery" as CloudFront
+    }
+    
+    API --> DB : JDBC
+    API --> S3 : REST/HTTPS
+    API --> CloudFront : REST/HTTPS
+    Web --> API : REST/HTTPS
+    Mobile --> API : REST/HTTPS
+    CloudFront --> S3 : Content Delivery
+  }
+  
+  node "CI/CD Pipeline" {
+    component "Jenkins" as Jenkins
+    component "GitHub Repo\nBranches: develop, qa, main" as GitHub
+    GitHub --> Jenkins : Webhook/Clone
+    Jenkins --> "Container Cluster" : Build & Deploy
+  }
+}
+
+@enduml

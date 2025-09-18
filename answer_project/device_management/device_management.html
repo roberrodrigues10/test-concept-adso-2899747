@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Device Management - Streaming System</title>
+  <link rel="stylesheet" href="../asset/css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Device Management</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="overview" aria-selected="true" class="active" onclick="openTab(event, 'overview')">Resumen</button>
+  <button role="tab" aria-controls="entities" aria-selected="false" onclick="openTab(event, 'entities')">Entidades</button>
+  <button role="tab" aria-controls="features" aria-selected="false" onclick="openTab(event, 'features')">Funcionalidades</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="card">
+    <h2>Resumen del Módulo</h2>
+    <p>El módulo de Device Management controla y gestiona los dispositivos desde los cuales los usuarios acceden al sistema de streaming, incluyendo limitaciones por plan de suscripción y seguridad.</p>
+    
+    <h3>Responsabilidades Principales:</h3>
+    <ul>
+      <li>Registro y gestión de dispositivos</li>
+      <li>Control de sesiones simultáneas</li>
+      <li>Limitaciones por plan de suscripción</li>
+      <li>Seguridad y autenticación de dispositivos</li>
+      <li>Monitoreo de actividad</li>
+    </ul>
+  </div>
+</section>
+
+<section id="entities">
+  <div class="card">
+    <h2>Entidades del Módulo</h2>
+    
+    <h3>Device (Dispositivo)</h3>
+    <p>Representa un dispositivo registrado por el usuario.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>device_name:</strong> Nombre del dispositivo</li>
+      <li><strong>device_type:</strong> Tipo (móvil, TV, web, etc.)</li>
+      <li><strong>device_id:</strong> ID único del dispositivo</li>
+      <li><strong>os_version:</strong> Versión del sistema operativo</li>
+      <li><strong>app_version:</strong> Versión de la aplicación</li>
+      <li><strong>last_used:</strong> Última vez que se usó</li>
+      <li><strong>is_active:</strong> Si está activo</li>
+    </ul>
+
+    <h3>User Device (Usuario-Dispositivo)</h3>
+    <p>Relación entre usuario y dispositivo con permisos.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>device_id:</strong> Referencia al dispositivo</li>
+      <li><strong>is_primary:</strong> Si es dispositivo principal</li>
+      <li><strong>permissions:</strong> Permisos específicos</li>
+      <li><strong>registered_at:</strong> Fecha de registro</li>
+    </ul>
+
+    <h3>Device Session (Sesión de Dispositivo)</h3>
+    <p>Controla las sesiones activas en cada dispositivo.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>device_id:</strong> Referencia al dispositivo</li>
+      <li><strong>session_token:</strong> Token de sesión</li>
+      <li><strong>started_at:</strong> Inicio de sesión</li>
+      <li><strong>last_activity:</strong> Última actividad</li>
+      <li><strong>is_active:</strong> Si la sesión está activa</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="card">
+    <h2>Funcionalidades del Módulo</h2>
+    
+    <h3>Registro de Dispositivos</h3>
+    <ul>
+      <li>Registrar nuevos dispositivos</li>
+      <li>Identificar tipo y características del dispositivo</li>
+      <li>Asignar nombres personalizados</li>
+      <li>Configurar permisos específicos</li>
+    </ul>
+
+    <h3>Control de Sesiones</h3>
+    <ul>
+      <li>Limitar sesiones simultáneas por plan</li>
+      <li>Gestionar tokens de autenticación</li>
+      <li>Monitorear actividad en tiempo real</li>
+      <li>Terminar sesiones remotamente</li>
+    </ul>
+
+    <h3>Seguridad</h3>
+    <ul>
+      <li>Validar dispositivos autorizados</li>
+      <li>Detectar dispositivos sospechosos</li>
+      <li>Implementar autenticación de dos factores</li>
+      <li>Registrar intentos de acceso</li>
+    </ul>
+
+    <h3>Gestão de Límites</h3>
+    <ul>
+      <li>Controlar límites por plan de suscripción</li>
+      <li>Notificar cuando se alcanzan límites</li>
+      <li>Ofrecer upgrades de plan</li>
+      <li>Gestionar excepciones temporales</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+function openTab(evt, tabName) {
+  var i, sections, buttons;
+  sections = document.querySelectorAll('section');
+  for (i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  buttons = document.querySelectorAll('nav[role="tablist"] button');
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('active');
+    buttons[i].setAttribute('aria-selected', 'false');
+  }
+  var targetSection = document.getElementById(tabName);
+  if (targetSection) targetSection.classList.add('active');
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add('active');
+    evt.currentTarget.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>

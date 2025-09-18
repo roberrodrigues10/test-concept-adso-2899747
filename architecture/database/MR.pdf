@@ -1,0 +1,149 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 5 0 R
+>>
+>>
+>>
+endobj
+
+4 0 obj
+<<
+/Length 2000
+>>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+(Streaming System - Refined Data Model) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Conventions) Tj
+0 -15 Td
+(Tables and columns use snake_case, in singular.) Tj
+0 -15 Td
+(Primary keys are UUID generated with gen_random_uuid()) Tj
+0 -15 Td
+(Audit fields (7): status, created_at/created_by, updated_at/updated_by, deleted_at/deleted_by) Tj
+0 -15 Td
+(Foreign Keys use ON UPDATE CASCADE and ON DELETE rules) Tj
+0 -15 Td
+(Unique constraints on codes and names) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Module: User Management) Tj
+0 -15 Td
+(user {id, username, email, password_hash, first_name, last_name, phone, birth_date, gender, status}) Tj
+0 -15 Td
+(subscription {id, user_id, plan_name, start_date, end_date, status, price}) Tj
+0 -15 Td
+(profile {id, user_id, display_name, bio, avatar_url, preferences}) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Module: Content Management) Tj
+0 -15 Td
+(content {id, title, description, duration, release_date, content_type, file_url, thumbnail_url}) Tj
+0 -15 Td
+(serie {id, title, description, total_seasons, status}) Tj
+0 -15 Td
+(season {id, serie_id, season_number, title, description, release_date, status}) Tj
+0 -15 Td
+(episode {id, season_id, episode_number, title, description, duration, file_url, thumbnail_url}) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Module: Content Categories) Tj
+0 -15 Td
+(category {id, name, description, color, icon, status}) Tj
+0 -15 Td
+(content_category {id, content_id, category_id}) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Module: Playback Management) Tj
+0 -15 Td
+(playback {id, user_id, content_id, start_time, end_time, duration_watched, progress_percentage}) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Module: User Profiles) Tj
+0 -15 Td
+(preference {id, user_id, preference_key, preference_value}) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Module: Content Library) Tj
+0 -15 Td
+(watchlist {id, user_id, content_id, added_at, status}) Tj
+0 -15 Td
+(rating {id, user_id, content_id, rating_value, review_text}) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Module: Device Management) Tj
+0 -15 Td
+(device {id, user_id, device_name, device_type, device_os, last_used, status}) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Module: Notifications) Tj
+0 -15 Td
+(notification {id, user_id, title, message, notification_type, is_read, sent_at, status}) Tj
+0 -20 Td
+() Tj
+0 -20 Td
+(Module: Subscription Plans) Tj
+0 -15 Td
+(subscription_plan {id, plan_name, description, price, duration_days, features, max_devices, max_quality}) Tj
+ET
+endstream
+endobj
+
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000274 00000 n 
+0000000524 00000 n 
+trailer
+<<
+/Size 6
+/Root 1 0 R
+>>
+startxref
+612
+%%EOF

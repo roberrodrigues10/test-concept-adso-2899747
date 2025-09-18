@@ -1,0 +1,172 @@
+@startuml
+title Streaming System – Class Diagram (IDs only)
+
+class user {
+  + id
+  + username
+  + email
+  + password_hash
+  + subscription_plan_id
+  + created_at
+  + updated_at
+}
+
+class subscription {
+  + id
+  + name
+  + price
+  + features
+  + max_devices
+  + created_at
+  + updated_at
+}
+
+class content {
+  + id
+  + title
+  + description
+  + duration
+  + release_date
+  + content_type_id
+  + rating
+  + poster_url
+  + trailer_url
+  + created_at
+  + updated_at
+}
+
+class category {
+  + id
+  + name
+  + description
+  + created_at
+  + updated_at
+}
+
+class episode {
+  + id
+  + title
+  + season_id
+  + episode_number
+  + duration
+  + description
+  + video_url
+  + created_at
+  + updated_at
+}
+
+class season {
+  + id
+  + season_number
+  + serie_id
+  + title
+  + description
+  + created_at
+  + updated_at
+}
+
+class serie {
+  + id
+  + title
+  + description
+  + total_seasons
+  + status
+  + poster_url
+  + created_at
+  + updated_at
+}
+
+class playback {
+  + id
+  + user_id
+  + content_id
+  + progress
+  + last_watched
+  + completed
+  + created_at
+  + updated_at
+}
+
+class watchlist {
+  + id
+  + user_id
+  + content_id
+  + list_type
+  + created_at
+  + updated_at
+}
+
+class rating {
+  + id
+  + user_id
+  + content_id
+  + rating_value
+  + comment
+  + created_at
+  + updated_at
+}
+
+class device {
+  + id
+  + user_id
+  + device_name
+  + device_type
+  + last_used
+  + is_active
+  + created_at
+  + updated_at
+}
+
+class notification {
+  + id
+  + user_id
+  + message
+  + sent_at
+  + status
+  + type
+  + created_at
+  + updated_at
+}
+
+class profile {
+  + id
+  + user_id
+  + profile_name
+  + avatar_url
+  + is_kids_profile
+  + created_at
+  + updated_at
+}
+
+class preference {
+  + id
+  + user_id
+  + content_type_preference
+  + language_preference
+  + quality_preference
+  + created_at
+  + updated_at
+}
+
+' --- RELATIONSHIPS ---
+
+user "1" *-- "many" playback
+content "1" *-- "many" playback
+user "1" *-- "many" watchlist
+content "1" *-- "many" watchlist
+user "1" *-- "many" rating
+content "1" *-- "many" rating
+user "1" *-- "many" device
+user "1" *-- "many" notification
+user "1" *-- "many" profile
+user "1" *-- "1" preference
+
+serie "1" *-- "many" season
+season "1" *-- "many" episode
+
+subscription "1" *-- "many" user
+
+category "1" *-- "many" content
+content "1" *-- "many" category : content_category
+
+@enduml

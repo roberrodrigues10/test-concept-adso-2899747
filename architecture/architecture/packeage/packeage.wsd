@@ -1,0 +1,45 @@
+@startuml
+title Streaming System - Package Diagram
+
+package "Content Management" {
+  class content
+  class episode
+  class season
+  class serie
+}
+
+package "User Management" {
+  class user
+  class subscription
+}
+
+package "Content Categories" {
+  class category
+  class genre
+}
+
+package "Playback Management" {
+  class playback
+  class watchlist
+  class rating
+}
+
+package "User Profiles" {
+  class profile
+  class preference
+}
+
+package "Content Library" {
+  class library
+}
+
+package "Device Management" {
+  class device
+}
+
+package "Notifications" {
+  class notification
+  class message_template
+}
+
+@enduml

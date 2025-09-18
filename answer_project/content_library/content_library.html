@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Library - Streaming System</title>
+  <link rel="stylesheet" href="../asset/css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Content Library</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="overview" aria-selected="true" class="active" onclick="openTab(event, 'overview')">Resumen</button>
+  <button role="tab" aria-controls="entities" aria-selected="false" onclick="openTab(event, 'entities')">Entidades</button>
+  <button role="tab" aria-controls="features" aria-selected="false" onclick="openTab(event, 'features')">Funcionalidades</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="card">
+    <h2>Resumen del Módulo</h2>
+    <p>El módulo de Content Library gestiona la biblioteca personal de cada usuario, permitiendo crear listas de reproducción personalizadas, marcar contenido como favorito y organizar el contenido de manera individual.</p>
+    
+    <h3>Responsabilidades Principales:</h3>
+    <ul>
+      <li>Gestión de listas de reproducción personalizadas</li>
+      <li>Sistema de favoritos y marcadores</li>
+      <li>Organización de contenido por el usuario</li>
+      <li>Recomendaciones personalizadas</li>
+      <li>Historial de visualización</li>
+    </ul>
+  </div>
+</section>
+
+<section id="entities">
+  <div class="card">
+    <h2>Entidades del Módulo</h2>
+    
+    <h3>Library (Biblioteca)</h3>
+    <p>Representa la biblioteca personal de un usuario.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>name:</strong> Nombre de la biblioteca</li>
+      <li><strong>description:</strong> Descripción de la biblioteca</li>
+      <li><strong>is_public:</strong> Si es pública o privada</li>
+      <li><strong>created_at:</strong> Fecha de creación</li>
+    </ul>
+
+    <h3>Content Library (Contenido en Biblioteca)</h3>
+    <p>Relación entre biblioteca y contenido.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>library_id:</strong> Referencia a la biblioteca</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>added_at:</strong> Fecha de adición</li>
+      <li><strong>order_index:</strong> Orden en la lista</li>
+    </ul>
+
+    <h3>Watchlist (Lista de Seguimiento)</h3>
+    <p>Lista de contenido que el usuario quiere ver.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>list_type:</strong> Tipo de lista (favoritos, por_ver, etc.)</li>
+      <li><strong>added_at:</strong> Fecha de adición</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="card">
+    <h2>Funcionalidades del Módulo</h2>
+    
+    <h3>Gestión de Listas Personalizadas</h3>
+    <ul>
+      <li>Crear listas de reproducción personalizadas</li>
+      <li>Agregar y quitar contenido de las listas</li>
+      <li>Reordenar contenido dentro de las listas</li>
+      <li>Compartir listas con otros usuarios</li>
+    </ul>
+
+    <h3>Sistema de Favoritos</h3>
+    <ul>
+      <li>Marcar contenido como favorito</li>
+      <li>Ver lista de favoritos</li>
+      <li>Filtrar por tipo de contenido favorito</li>
+      <li>Exportar lista de favoritos</li>
+    </ul>
+
+    <h3>Recomendaciones</h3>
+    <ul>
+      <li>Recomendaciones basadas en historial</li>
+      <li>Sugerencias por género favorito</li>
+      <li>Contenido similar al visualizado</li>
+      <li>Nuevos lanzamientos personalizados</li>
+    </ul>
+
+    <h3>Organización y Búsqueda</h3>
+    <ul>
+      <li>Filtrar contenido por múltiples criterios</li>
+      <li>Buscar dentro de la biblioteca personal</li>
+      <li>Ordenar por diferentes criterios</li>
+      <li>Etiquetar contenido personalmente</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+function openTab(evt, tabName) {
+  var i, sections, buttons;
+  sections = document.querySelectorAll('section');
+  for (i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  buttons = document.querySelectorAll('nav[role="tablist"] button');
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('active');
+    buttons[i].setAttribute('aria-selected', 'false');
+  }
+  var targetSection = document.getElementById(tabName);
+  if (targetSection) targetSection.classList.add('active');
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add('active');
+    evt.currentTarget.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>

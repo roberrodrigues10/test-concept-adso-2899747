@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playback Management - Streaming System</title>
+  <link rel="stylesheet" href="../asset/css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Playback Management</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="overview" aria-selected="true" class="active" onclick="openTab(event, 'overview')">Resumen</button>
+  <button role="tab" aria-controls="entities" aria-selected="false" onclick="openTab(event, 'entities')">Entidades</button>
+  <button role="tab" aria-controls="features" aria-selected="false" onclick="openTab(event, 'features')">Funcionalidades</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="card">
+    <h2>Resumen del Módulo</h2>
+    <p>El módulo de Playback Management es el núcleo del sistema de streaming, responsable de la reproducción de contenido, control de progreso, historial de visualización y gestión de la experiencia del usuario.</p>
+    
+    <h3>Responsabilidades Principales:</h3>
+    <ul>
+      <li>Reproducción de contenido multimedia</li>
+      <li>Control de progreso de visualización</li>
+      <li>Gestión de historial de reproducción</li>
+      <li>Control de calidad de video</li>
+      <li>Gestión de subtítulos y audio</li>
+    </ul>
+  </div>
+</section>
+
+<section id="entities">
+  <div class="card">
+    <h2>Entidades del Módulo</h2>
+    
+    <h3>Playback (Reproducción)</h3>
+    <p>Registra la información de reproducción de contenido por usuario.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>progress:</strong> Progreso en segundos</li>
+      <li><strong>total_duration:</strong> Duración total en segundos</li>
+      <li><strong>last_watched:</strong> Última vez que se vio</li>
+      <li><strong>completed:</strong> Si se completó la visualización</li>
+      <li><strong>quality:</strong> Calidad de reproducción</li>
+      <li><strong>device_type:</strong> Tipo de dispositivo</li>
+      <li><strong>created_at:</strong> Fecha de inicio</li>
+      <li><strong>updated_at:</strong> Última actualización</li>
+    </ul>
+
+    <h3>Watchlist (Lista de Seguimiento)</h3>
+    <p>Lista de contenido que el usuario quiere ver.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>list_type:</strong> Tipo de lista (por_ver, favoritos, etc.)</li>
+      <li><strong>priority:</strong> Prioridad en la lista</li>
+      <li><strong>added_at:</strong> Fecha de adición</li>
+      <li><strong>notes:</strong> Notas del usuario</li>
+    </ul>
+
+    <h3>Rating (Calificación)</h3>
+    <p>Calificaciones y comentarios del usuario sobre el contenido.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>rating_value:</strong> Valor de calificación (1-5)</li>
+      <li><strong>comment:</strong> Comentario del usuario</li>
+      <li><strong>is_public:</strong> Si es público</li>
+      <li><strong>created_at:</strong> Fecha de calificación</li>
+      <li><strong>updated_at:</strong> Fecha de actualización</li>
+    </ul>
+
+    <h3>Playback Session (Sesión de Reproducción)</h3>
+    <p>Controla las sesiones activas de reproducción.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>session_token:</strong> Token de sesión</li>
+      <li><strong>started_at:</strong> Inicio de sesión</li>
+      <li><strong>last_activity:</strong> Última actividad</li>
+      <li><strong>is_active:</strong> Si la sesión está activa</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="card">
+    <h2>Funcionalidades del Módulo</h2>
+    
+    <h3>Reproducción de Contenido</h3>
+    <ul>
+      <li>Iniciar reproducción de contenido</li>
+      <li>Control de pausa y reanudación</li>
+      <li>Navegación por capítulos/episodios</li>
+      <li>Control de velocidad de reproducción</li>
+      <li>Modo de reproducción automática</li>
+    </ul>
+
+    <h3>Gestión de Progreso</h3>
+    <ul>
+      <li>Guardar progreso automáticamente</li>
+      <li>Continuar donde se quedó</li>
+      <li>Marcar como completado</li>
+      <li>Reiniciar reproducción</li>
+      <li>Sincronización entre dispositivos</li>
+    </ul>
+
+    <h3>Control de Calidad</h3>
+    <ul>
+      <li>Adaptación automática de calidad</li>
+      <li>Selección manual de calidad</li>
+      <li>Optimización según ancho de banda</li>
+      <li>Precarga de contenido</li>
+    </ul>
+
+    <h3>Subtítulos y Audio</h3>
+    <ul>
+      <li>Múltiples idiomas de subtítulos</li>
+      <li>Múltiples pistas de audio</li>
+      <li>Configuración de subtítulos</li>
+      <li>Accesibilidad mejorada</li>
+    </ul>
+
+    <h3>Listas de Reproducción</h3>
+    <ul>
+      <li>Agregar a lista de seguimiento</li>
+      <li>Marcar como favorito</li>
+      <li>Crear listas personalizadas</li>
+      <li>Compartir listas</li>
+    </ul>
+
+    <h3>Calificaciones y Comentarios</h3>
+    <ul>
+      <li>Sistema de calificación 1-5 estrellas</li>
+      <li>Comentarios y reseñas</li>
+      <li>Calificaciones promedio</li>
+      <li>Filtros por calificación</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+function openTab(evt, tabName) {
+  var i, sections, buttons;
+  sections = document.querySelectorAll('section');
+  for (i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  buttons = document.querySelectorAll('nav[role="tablist"] button');
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('active');
+    buttons[i].setAttribute('aria-selected', 'false');
+  }
+  var targetSection = document.getElementById(tabName);
+  if (targetSection) targetSection.classList.add('active');
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add('active');
+    evt.currentTarget.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>

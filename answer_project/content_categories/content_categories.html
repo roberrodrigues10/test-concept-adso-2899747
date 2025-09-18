@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Categories - Streaming System</title>
+  <link rel="stylesheet" href="../asset/css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Content Categories</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="overview" aria-selected="true" class="active" onclick="openTab(event, 'overview')">Resumen</button>
+  <button role="tab" aria-controls="entities" aria-selected="false" onclick="openTab(event, 'entities')">Entidades</button>
+  <button role="tab" aria-controls="features" aria-selected="false" onclick="openTab(event, 'features')">Funcionalidades</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="card">
+    <h2>Resumen del Módulo</h2>
+    <p>El módulo de Content Categories gestiona la clasificación y organización del contenido multimedia mediante categorías, géneros y etiquetas para facilitar la búsqueda y navegación de los usuarios.</p>
+    
+    <h3>Responsabilidades Principales:</h3>
+    <ul>
+      <li>Gestión de categorías principales</li>
+      <li>Clasificación por géneros</li>
+      <li>Sistema de etiquetas</li>
+      <li>Filtrado y búsqueda avanzada</li>
+      <li>Recomendaciones basadas en categorías</li>
+    </ul>
+  </div>
+</section>
+
+<section id="entities">
+  <div class="card">
+    <h2>Entidades del Módulo</h2>
+    
+    <h3>Category (Categoría)</h3>
+    <p>Representa una categoría principal de contenido.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>name:</strong> Nombre de la categoría</li>
+      <li><strong>description:</strong> Descripción</li>
+      <li><strong>icon:</strong> Icono de la categoría</li>
+      <li><strong>color:</strong> Color representativo</li>
+      <li><strong>sort_order:</strong> Orden de visualización</li>
+      <li><strong>is_active:</strong> Si está activa</li>
+      <li><strong>created_at:</strong> Fecha de creación</li>
+    </ul>
+
+    <h3>Genre (Género)</h3>
+    <p>Representa un género específico dentro de una categoría.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>name:</strong> Nombre del género</li>
+      <li><strong>description:</strong> Descripción</li>
+      <li><strong>category_id:</strong> Referencia a la categoría</li>
+      <li><strong>is_active:</strong> Si está activo</li>
+      <li><strong>created_at:</strong> Fecha de creación</li>
+    </ul>
+
+    <h3>Content Category (Contenido-Categoría)</h3>
+    <p>Relación entre contenido y categorías.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>category_id:</strong> Referencia a la categoría</li>
+      <li><strong>is_primary:</strong> Si es categoría principal</li>
+      <li><strong>created_at:</strong> Fecha de asignación</li>
+    </ul>
+
+    <h3>Content Genre (Contenido-Género)</h3>
+    <p>Relación entre contenido y géneros.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>content_id:</strong> Referencia al contenido</li>
+      <li><strong>genre_id:</strong> Referencia al género</li>
+      <li><strong>created_at:</strong> Fecha de asignación</li>
+    </ul>
+
+    <h3>Tag (Etiqueta)</h3>
+    <p>Etiquetas adicionales para clasificación.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>name:</strong> Nombre de la etiqueta</li>
+      <li><strong>type:</strong> Tipo de etiqueta</li>
+      <li><strong>is_active:</strong> Si está activa</li>
+      <li><strong>created_at:</strong> Fecha de creación</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="card">
+    <h2>Funcionalidades del Módulo</h2>
+    
+    <h3>Gestión de Categorías</h3>
+    <ul>
+      <li>Crear y modificar categorías</li>
+      <li>Configurar iconos y colores</li>
+      <li>Establecer orden de visualización</li>
+      <li>Gestionar jerarquías de categorías</li>
+    </ul>
+
+    <h3>Gestión de Géneros</h3>
+    <ul>
+      <li>Crear géneros por categoría</li>
+      <li>Asignar géneros a contenido</li>
+      <li>Gestionar subgéneros</li>
+      <li>Configurar filtros por género</li>
+    </ul>
+
+    <h3>Sistema de Etiquetas</h3>
+    <ul>
+      <li>Crear etiquetas personalizadas</li>
+      <li>Asignar múltiples etiquetas</li>
+      <li>Búsqueda por etiquetas</li>
+      <li>Gestión de etiquetas populares</li>
+    </ul>
+
+    <h3>Filtrado y Búsqueda</h3>
+    <ul>
+      <li>Filtros por categoría y género</li>
+      <li>Búsqueda avanzada con múltiples criterios</li>
+      <li>Filtros combinados</li>
+      <li>Búsqueda por similitud</li>
+    </ul>
+
+    <h3>Categorías Principales</h3>
+    <ul>
+      <li><strong>Películas:</strong> Largometrajes y documentales</li>
+      <li><strong>Series:</strong> Series de televisión</li>
+      <li><strong>Infantil:</strong> Contenido para niños</li>
+      <li><strong>Deportes:</strong> Eventos deportivos</li>
+      <li><strong>Noticias:</strong> Programas informativos</li>
+      <li><strong>Educativo:</strong> Contenido educativo</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+function openTab(evt, tabName) {
+  var i, sections, buttons;
+  sections = document.querySelectorAll('section');
+  for (i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  buttons = document.querySelectorAll('nav[role="tablist"] button');
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('active');
+    buttons[i].setAttribute('aria-selected', 'false');
+  }
+  var targetSection = document.getElementById(tabName);
+  if (targetSection) targetSection.classList.add('active');
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add('active');
+    evt.currentTarget.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>

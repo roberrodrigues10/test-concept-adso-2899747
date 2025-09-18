@@ -1,0 +1,34 @@
+@startuml
+title Content Streaming – Sequence Diagram
+
+actor User
+participant "User Management\n(User)" as UserMgmt
+participant "Content Management\n(Content)" as Content
+participant "Playback Management\n(Playback)" as Playback
+participant "Notifications\n(Notification)" as Notification
+
+User -> UserMgmt : Login with credentials
+UserMgmt --> User : Authentication successful
+
+User -> Content : Search for content
+Content --> User : Return content list
+
+User -> Playback : Start streaming content
+Playback -> Content : Verify content availability
+Content --> Playback : Content available
+Playback --> User : Start streaming
+
+User -> Playback : Pause/Resume/Stop
+Playback --> User : Update playback status
+
+Playback -> Notification : Send viewing progress
+Notification --> User : Progress notification (optional)
+
+User -> Playback : Rate content
+Playback -> Content : Update content rating
+Content --> Playback : Rating updated
+
+User -> Playback : Add to watchlist
+Playback --> User : Added to watchlist
+
+@enduml

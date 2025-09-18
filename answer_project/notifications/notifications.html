@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - Streaming System</title>
+  <link rel="stylesheet" href="../asset/css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Notifications</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="overview" aria-selected="true" class="active" onclick="openTab(event, 'overview')">Resumen</button>
+  <button role="tab" aria-controls="entities" aria-selected="false" onclick="openTab(event, 'entities')">Entidades</button>
+  <button role="tab" aria-controls="features" aria-selected="false" onclick="openTab(event, 'features')">Funcionalidades</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="card">
+    <h2>Resumen del Módulo</h2>
+    <p>El módulo de Notifications gestiona el sistema de notificaciones del streaming, enviando alertas personalizadas a los usuarios sobre nuevo contenido, actualizaciones de suscripción y eventos importantes.</p>
+    
+    <h3>Responsabilidades Principales:</h3>
+    <ul>
+      <li>Gestión de plantillas de mensajes</li>
+      <li>Envío de notificaciones personalizadas</li>
+      <li>Control de preferencias de notificación</li>
+      <li>Notificaciones push y por email</li>
+      <li>Programación de notificaciones</li>
+    </ul>
+  </div>
+</section>
+
+<section id="entities">
+  <div class="card">
+    <h2>Entidades del Módulo</h2>
+    
+    <h3>Notification (Notificación)</h3>
+    <p>Representa una notificación enviada a un usuario.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>message:</strong> Contenido del mensaje</li>
+      <li><strong>type:</strong> Tipo de notificación</li>
+      <li><strong>channel:</strong> Canal de envío (push, email, in-app)</li>
+      <li><strong>sent_at:</strong> Fecha de envío</li>
+      <li><strong>status:</strong> Estado (enviada, leída, fallida)</li>
+      <li><strong>priority:</strong> Prioridad (alta, media, baja)</li>
+    </ul>
+
+    <h3>Message Template (Plantilla de Mensaje)</h3>
+    <p>Plantillas reutilizables para diferentes tipos de notificaciones.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>code:</strong> Código de la plantilla</li>
+      <li><strong>name:</strong> Nombre de la plantilla</li>
+      <li><strong>subject_template:</strong> Plantilla del asunto</li>
+      <li><strong>body_template:</strong> Plantilla del cuerpo</li>
+      <li><strong>type:</strong> Tipo de plantilla</li>
+      <li><strong>is_active:</strong> Si está activa</li>
+    </ul>
+
+    <h3>Notification Preference (Preferencia de Notificación)</h3>
+    <p>Configuración de preferencias de notificación por usuario.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>user_id:</strong> Referencia al usuario</li>
+      <li><strong>notification_type:</strong> Tipo de notificación</li>
+      <li><strong>is_enabled:</strong> Si está habilitada</li>
+      <li><strong>channels:</strong> Canales preferidos</li>
+      <li><strong>frequency:</strong> Frecuencia de envío</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="card">
+    <h2>Funcionalidades del Módulo</h2>
+    
+    <h3>Gestión de Plantillas</h3>
+    <ul>
+      <li>Crear plantillas personalizables</li>
+      <li>Variables dinámicas en plantillas</li>
+      <li>Versionado de plantillas</li>
+      <li>Preview de plantillas</li>
+    </ul>
+
+    <h3>Envío de Notificaciones</h3>
+    <ul>
+      <li>Notificaciones push en tiempo real</li>
+      <li>Envió por email con HTML</li>
+      <li>Notificaciones in-app</li>
+      <li>Programación de envíos</li>
+    </ul>
+
+    <h3>Personalización</h3>
+    <ul>
+      <li>Configurar preferencias por usuario</li>
+      <li>Horarios de envío personalizados</li>
+      <li>Filtros de contenido</li>
+      <li>Configuración de canales</li>
+    </ul>
+
+    <h3>Analytics y Monitoreo</h3>
+    <ul>
+      <li>Estadísticas de entrega</li>
+      <li>Métricas de apertura y clics</li>
+      <li>Monitoreo de fallos</li>
+      <li>Reportes de efectividad</li>
+    </ul>
+
+    <h3>Tipos de Notificaciones</h3>
+    <ul>
+      <li>Nuevo contenido disponible</li>
+      <li>Recordatorios de suscripción</li>
+      <li>Recomendaciones personalizadas</li>
+      <li>Alertas de seguridad</li>
+      <li>Notificaciones de sistema</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+function openTab(evt, tabName) {
+  var i, sections, buttons;
+  sections = document.querySelectorAll('section');
+  for (i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  buttons = document.querySelectorAll('nav[role="tablist"] button');
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('active');
+    buttons[i].setAttribute('aria-selected', 'false');
+  }
+  var targetSection = document.getElementById(tabName);
+  if (targetSection) targetSection.classList.add('active');
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add('active');
+    evt.currentTarget.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>

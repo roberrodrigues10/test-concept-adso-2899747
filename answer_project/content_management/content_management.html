@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Management - Streaming System</title>
+  <link rel="stylesheet" href="../asset/css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Content Management</h1>
+</header>
+<nav role="tablist" aria-label="Navegación de secciones">
+  <button role="tab" aria-controls="overview" aria-selected="true" class="active" onclick="openTab(event, 'overview')">Resumen</button>
+  <button role="tab" aria-controls="entities" aria-selected="false" onclick="openTab(event, 'entities')">Entidades</button>
+  <button role="tab" aria-controls="features" aria-selected="false" onclick="openTab(event, 'features')">Funcionalidades</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="card">
+    <h2>Resumen del Módulo</h2>
+    <p>El módulo de Content Management es responsable de la gestión completa del contenido multimedia del sistema de streaming. Permite administrar películas, series, episodios y temporadas, así como organizar el contenido por categorías y géneros.</p>
+    
+    <h3>Responsabilidades Principales:</h3>
+    <ul>
+      <li>Gestión de contenido multimedia (películas, series, documentales)</li>
+      <li>Organización de series en temporadas y episodios</li>
+      <li>Clasificación por categorías y géneros</li>
+      <li>Control de metadatos del contenido</li>
+      <li>Gestión de archivos multimedia</li>
+    </ul>
+  </div>
+</section>
+
+<section id="entities">
+  <div class="card">
+    <h2>Entidades del Módulo</h2>
+    
+    <h3>Content (Contenido)</h3>
+    <p>Entidad principal que representa cualquier tipo de contenido multimedia.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>title:</strong> Título del contenido</li>
+      <li><strong>description:</strong> Descripción detallada</li>
+      <li><strong>duration:</strong> Duración en minutos</li>
+      <li><strong>release_date:</strong> Fecha de lanzamiento</li>
+      <li><strong>content_type_id:</strong> Tipo de contenido (película, serie, documental)</li>
+      <li><strong>rating:</strong> Clasificación por edades</li>
+      <li><strong>poster_url:</strong> URL del póster</li>
+      <li><strong>trailer_url:</strong> URL del tráiler</li>
+    </ul>
+
+    <h3>Serie</h3>
+    <p>Representa una serie de televisión con múltiples temporadas.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>title:</strong> Título de la serie</li>
+      <li><strong>description:</strong> Descripción de la serie</li>
+      <li><strong>total_seasons:</strong> Número total de temporadas</li>
+      <li><strong>status:</strong> Estado (activa, finalizada, cancelada)</li>
+    </ul>
+
+    <h3>Season (Temporada)</h3>
+    <p>Representa una temporada específica de una serie.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>season_number:</strong> Número de temporada</li>
+      <li><strong>serie_id:</strong> Referencia a la serie</li>
+      <li><strong>title:</strong> Título de la temporada</li>
+      <li><strong>description:</strong> Descripción de la temporada</li>
+    </ul>
+
+    <h3>Episode (Episodio)</h3>
+    <p>Representa un episodio específico de una temporada.</p>
+    <ul>
+      <li><strong>id:</strong> Identificador único</li>
+      <li><strong>title:</strong> Título del episodio</li>
+      <li><strong>season_id:</strong> Referencia a la temporada</li>
+      <li><strong>episode_number:</strong> Número del episodio</li>
+      <li><strong>duration:</strong> Duración en minutos</li>
+      <li><strong>description:</strong> Descripción del episodio</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="card">
+    <h2>Funcionalidades del Módulo</h2>
+    
+    <h3>Gestión de Contenido</h3>
+    <ul>
+      <li>Crear, editar y eliminar contenido multimedia</li>
+      <li>Subir archivos de video y metadatos</li>
+      <li>Gestionar diferentes calidades de video (HD, 4K, etc.)</li>
+      <li>Configurar subtítulos y audio en múltiples idiomas</li>
+    </ul>
+
+    <h3>Gestión de Series</h3>
+    <ul>
+      <li>Crear series con información básica</li>
+      <li>Agregar temporadas a las series</li>
+      <li>Gestionar episodios dentro de cada temporada</li>
+      <li>Configurar orden de reproducción</li>
+    </ul>
+
+    <h3>Clasificación y Organización</h3>
+    <ul>
+      <li>Asignar categorías y géneros al contenido</li>
+      <li>Configurar clasificación por edades</li>
+      <li>Gestionar etiquetas y palabras clave</li>
+      <li>Organizar contenido por popularidad y fecha</li>
+    </ul>
+
+    <h3>Control de Calidad</h3>
+    <ul>
+      <li>Validar formato y calidad de archivos</li>
+      <li>Verificar metadatos completos</li>
+      <li>Control de versiones del contenido</li>
+      <li>Monitoreo de estado de procesamiento</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+function openTab(evt, tabName) {
+  var i, sections, buttons;
+  sections = document.querySelectorAll('section');
+  for (i = 0; i < sections.length; i++) {
+    sections[i].classList.remove('active');
+  }
+  buttons = document.querySelectorAll('nav[role="tablist"] button');
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove('active');
+    buttons[i].setAttribute('aria-selected', 'false');
+  }
+  var targetSection = document.getElementById(tabName);
+  if (targetSection) targetSection.classList.add('active');
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add('active');
+    evt.currentTarget.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>
